@@ -1,0 +1,55 @@
+Task 1
+
+Code Smell:
+
+1.  Switch Statements
+   -> In the Calculator.java file "Calculator" class calculateBiImpl() and calculateMono() methods has a lot of use of "if" conditional statement.
+   -> This is a code smell of Switch Statement from Object Oriented Abusers.
+   -> This is an issue because it makes the code harder to change. if a new condition had to add then the block of all if else statement      must be find and change accordingly. Also it makes the code less readable as when reading the reader might need to remember the long chain.
+
+
+2. Primitive Obsession
+   -> In the Calculator class num1 and num2 are Double data type variable which are Primitive data type.
+   -> This is the code smell of Primitive Obsession from the type Bloaters.
+   -> This is an issue because Primitive data types are not flexible. They have a strict memory management issue. Also using primitive data type is not a good practice According to OOPs Principle.
+
+3. Large Class 
+   -> The UI class is more than 300 line.
+   -> This is a code smell of Large class from the type Bloaters.
+   -> Large class are not readable. Change anything in a Large class is hard because finding any thing in a large class is not easy. Everything clumps into one class make it much harder to read and maintain the class or the whole system. It prevent changes. 
+
+
+Task 2:
+
+Principle Violation:
+1. In UI class there are a Lot of code repetition code that are are doing the same thing with different parameters This is a violation of "DRY"  Principle.
+2. The UI class is responsible for doing everything about UI this is a violation of Single Responsbility Principle.
+3. Method in the Calculator class calculateBi() calculateBiImpl() are not open to any changes as to add something or change something the code of the method must be change rather than implementing the class as the methods has no abstractions.
+
+
+Proposed Design Pattern:
+
+1. Builder Pattern 
+ 
+-> In UI class panel and fonts are created with a series of steps, builder pattern could help here to build these object and return the final objects. A Director could be added and the it will the Directors responsibility to create the objects. User will only use the Director and make the creation of actual object an abstraction. 
+
+-> In the UI class line 112 a panelBuilder is used additionally PanelBuilder, createPanel and addButton classes are created in use to completely implement the Builder pattern. As Using Director is an optional choice I didnot used any Director here.
+
+2. State Pattern 
+ 	-> In Calculator class different mode and state are using BiOperatorModes, MonoOperatorModes state pattern could be used here to change the states
+3. Strategy Pattern
+      -> In the Calculator class calculations are carried on using different calculate Method. Strategy pattern could help here to select different calculation algorithm based on the situation. For example dividing by 0 cause error.so diving operation could have different strategy.
+
+
+
+
+Task 3:
+
+Multitasking
+-> Multitasking feature could be added here to run two calculation side by side. In the current version we already have the calculations so we could use "Prototype" pattern to copy these calculation object to another window and run multiple separate calculation at once.
+
+-> Prototype Pattern used here to copy objects.
+
+-> To apply the prototype pattern a new file named Prototype.java that contain the Prototype interface is created. the Previous Calculator Class now implements the Prototype interface and override the clone() method to add the functionality of cloning.
+ In the Calculator class at line 130 a private constructor is used along with the clone method to clone the member of the original class.
+In the UI class at line 98 a new calc2 object of the Calculator is created by cloning the first object.
